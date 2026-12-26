@@ -188,7 +188,9 @@ to come, and written by hand until then. Each entry is derived so:
   names none; `model` is left out when the role sets none. A member whose
   role is built-in (named in the bundle's `builtins`, with no file) has
   neither, so the index depends on the shop's folder alone; a reader fills
-  them from its own built-in roles when it shows the team.
+  them from its own built-in roles when it shows the team. `harness` is
+  the harness's program name (`claude`, `codex`, `opencode`,
+  `cursor-agent`, …), as Mirador's `agents::program_of` gives it.
 - `harnesses`, `models`: the values of the members that have them, distinct
   and sorted.
 
