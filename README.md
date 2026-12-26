@@ -95,12 +95,12 @@ Optional:
 { "version": "1.0.0", "description": "One line.", "license": "MIT", "requiredSkills": ["pdf"] }
 ```
 
-| Field            | Required | Meaning                                                  |
-| ---------------- | -------- | -------------------------------------------------------- |
-| `version`        | yes      | Semver. It changes whenever any file in the folder does. |
-| `description`    | yes      | One line.                                                |
-| `license`        | no       | An SPDX id overriding the shop's license for this team.  |
-| `requiredSkills` | no       | Names of skills the user must already have.              |
+| Field            | Required | Meaning                                                                          |
+| ---------------- | -------- | -------------------------------------------------------------------------------- |
+| `version`        | yes      | MAJOR.MINOR.PATCH, digits only. It changes whenever any file in the folder does. |
+| `description`    | yes      | One line.                                                                        |
+| `license`        | no       | An SPDX id overriding the shop's license for this team.                          |
+| `requiredSkills` | no       | Names of skills the user must already have.                                      |
 
 Every skill a role names is either in `skills/<skill>/` or listed in
 `requiredSkills`; a team with any other is refused.
