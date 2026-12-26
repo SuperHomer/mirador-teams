@@ -1,0 +1,18 @@
+{
+  "miradorFlow": 1,
+  "actors": [{ "id": "person", "label": "The person" }],
+  "edges": [
+    { "id": "task", "from": "person", "to": "planner", "label": "task" },
+    { "id": "step", "from": "planner", "to": "worker", "label": "step" },
+    { "id": "done", "from": "worker", "to": "planner", "label": "done" },
+    { "id": "review", "from": "planner", "to": "reviewer", "label": "review" },
+    { "id": "verdict", "from": "reviewer", "to": "planner", "label": "APPROVE / CHANGES" },
+    { "id": "report", "from": "planner", "to": "person", "label": "what changed" }
+  ],
+  "phases": [
+    { "name": "plan", "edges": ["task"] },
+    { "name": "build", "edges": ["step", "done", "review", "verdict"], "loop": "until every step is approved" },
+    { "name": "report", "edges": ["report"] }
+  ],
+  "subagents": []
+}

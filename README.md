@@ -150,13 +150,13 @@ What Mirador reads to browse a shop without fetching every team.
   "miradorShopIndex": 1,
   "teams": [
     {
-      "name": "omakase",
+      "name": "squad",
       "description": "One line.",
       "version": "1.0.0",
       "license": "MIT",
-      "path": "teams/omakase",
+      "path": "teams/squad",
       "members": [
-        { "name": "planner", "role": "omakase-planner", "harness": "claude", "model": "…", "lead": true }
+        { "name": "planner", "role": "planner", "harness": "claude", "model": "…", "lead": true }
       ],
       "harnesses": ["claude"],
       "models": ["…"]
