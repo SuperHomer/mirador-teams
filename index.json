@@ -1,0 +1,37 @@
+{
+  "miradorShopIndex": 1,
+  "teams": [
+    {
+      "name": "omakase-claude",
+      "description": "A planner, a worker and a Claude Code reviewer, working the Rails doctrine's way",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "teams/omakase-claude",
+      "members": [
+        {
+          "name": "planner",
+          "role": "omakase-planner",
+          "lead": true
+        },
+        {
+          "name": "worker",
+          "role": "omakase-worker",
+          "lead": false
+        },
+        {
+          "name": "reviewer",
+          "role": "omakase-claude-reviewer",
+          "harness": "claude",
+          "model": "claude-fable-5-2",
+          "lead": false
+        }
+      ],
+      "harnesses": [
+        "claude"
+      ],
+      "models": [
+        "claude-fable-5-2"
+      ]
+    }
+  ]
+}

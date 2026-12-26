@@ -156,10 +156,20 @@ What Mirador reads to browse a shop without fetching every team.
       "license": "MIT",
       "path": "teams/squad",
       "members": [
-        { "name": "planner", "role": "planner", "harness": "claude", "model": "…", "lead": true }
+        {
+          "name": "planner",
+          "role": "planner",
+          "harness": "claude",
+          "model": "claude-sonnet-5-5",
+          "lead": true
+        }
       ],
-      "harnesses": ["claude"],
-      "models": ["…"]
+      "harnesses": [
+        "claude"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ]
     }
   ]
 }
@@ -182,10 +192,18 @@ to come, and written by hand until then. Each entry is derived so:
 - `harnesses`, `models`: the values of the members that have them, distinct
   and sorted.
 
-Teams are sorted by `name`. The checker generates exactly this, so an index
-matches its folders when it is byte for byte what the checker writes. Mirador
-installs and shows a folder's own files, never the index's description of
-them, and refuses an index that does not match its folders.
+Teams are sorted by `name`. The file is JSON pretty-printed with two-space
+indentation, as serde_json's `to_string_pretty` writes it (every array
+element on its own line, non-ASCII text as UTF-8, not escaped), with keys in
+the order listed here (`miradorShopIndex`, `teams`; then `name`,
+`description`, `version`, `license`, `path`, `members`, `harnesses`,
+`models`; a member's `name`, `role`, `harness`, `model`, `lead`), `lead`
+always present as `true` or `false`, and one newline at the end.
+
+The checker generates exactly this, so an index matches its folders when it
+is byte for byte what the checker writes. Mirador installs and shows a
+folder's own files, never the index's description of them, and refuses an
+index that does not match its folders.
 
 ## License
 
