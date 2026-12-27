@@ -175,8 +175,9 @@ What Mirador reads to browse a shop without fetching every team.
 }
 ```
 
-It is generated from the team folders: by `mira shop check --write`, which is
-to come, and written by hand until then. Each entry is derived so:
+It is generated from the team folders by `mira shop check --write`, and
+`mira shop check` refuses one that is not what they give. Each entry is
+derived so:
 
 - `name`: the folder's name, which is the bundle's `team`.
 - `description`, `version`: from `team.json`.
