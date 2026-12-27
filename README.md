@@ -139,7 +139,9 @@ own components; it never renders HTML, SVG or Mermaid from a shop.
 
 Members are not repeated here: they come from the team file, the lead
 included. Actor ids are unique, edge ids are unique, and no actor id is a
-member's name. Every edge is in exactly one phase.
+member's name. Every edge is in exactly one phase, and a phase has at least
+one edge. Ids, labels, phase names and subagent descriptions are not empty,
+and neither is a `loop` when one is given.
 
 ### `index.json`
 
