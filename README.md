@@ -34,12 +34,26 @@ and the team's README, before `--yes`.
 "In the official shop" means a person reviewed the team when it was merged. It
 does not mean it is safe for your project, your machine or your data.
 
-## Contributing a team
+## Add a team
 
-Open a pull request that adds a folder `teams/<team>/` with the files listed
-under *Format (v1)*, and the team's entry in `index.json`. The pull request is
-where the team is reviewed. A change to an existing team changes its
-`version` in `team.json`.
+`mira team publish` is coming with the next Mirador. Until then, write the
+files *Format (v1)* lists by hand.
+
+1. Fork this repository and clone your fork. Switch the clone to `main` and
+   pull before each publish.
+2. From a directory where Mirador sees your team:
+   `mira team publish <team> <clone> --description "What it is for"`. It
+   writes `teams/<team>/` and the index, commits them on a branch
+   `publish/<team>-<version>`, and pushes it.
+3. Fill in the team's `README.md` and `flow.json`, which it wrote as a start,
+   and commit and push them.
+4. Run `mira shop check` in the clone, then open the pull request (publish
+   opens it for you when `gh` is installed). The pull request is where the
+   team is reviewed.
+
+A later change to the team is published again, with `--bump major`, `minor`
+or `patch` (the default): it raises the version and keeps your README and
+flow.
 
 ## Format (v1)
 
