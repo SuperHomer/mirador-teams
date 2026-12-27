@@ -39,8 +39,11 @@ does not mean it is safe for your project, your machine or your data.
 `mira team publish` is coming with the next Mirador. Until then, write the
 files *Format (v1)* lists by hand.
 
-1. Fork this repository and clone your fork. Switch the clone to `main` and
-   pull before each publish.
+1. Fork this repository, clone your fork, and add this repository as a
+   remote: `git remote add upstream https://github.com/SuperHomer/mirador-teams`.
+   Before each publish, `git switch main && git pull upstream main`: a
+   merged pull request lands here, not in your fork (or run `gh repo sync`,
+   then `git pull`).
 2. From a directory where Mirador sees your team:
    `mira team publish <team> <clone> --description "What it is for"`. It
    writes `teams/<team>/` and the index, commits them on a branch
