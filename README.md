@@ -44,12 +44,12 @@ files *Format (v1)* lists by hand.
 2. From a directory where Mirador sees your team:
    `mira team publish <team> <clone> --description "What it is for"`. It
    writes `teams/<team>/` and the index, commits them on a branch
-   `publish/<team>-<version>`, and pushes it.
+   `publish/<team>-<version>`, pushes it, and opens the pull request when
+   `gh` is installed.
 3. Fill in the team's `README.md` and `flow.json`, which it wrote as a start,
    and commit and push them.
-4. Run `mira shop check` in the clone, then open the pull request (publish
-   opens it for you when `gh` is installed). The pull request is where the
-   team is reviewed.
+4. Run `mira shop check` in the clone, and open the pull request if publish
+   did not. The pull request is where the team is reviewed.
 
 A later change to the team is published again, with `--bump major`, `minor`
 or `patch` (the default): it raises the version and keeps your README and
