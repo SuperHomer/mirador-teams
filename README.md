@@ -4,31 +4,35 @@ The official shop of teams for [Mirador](https://github.com/SuperHomer/mirador).
 
 ## What a shop is
 
-A shop is a git repository of teams. Mirador will read it with plain `git`, a
+A shop is a git repository of teams. Mirador reads it with plain `git`, a
 shallow fetch, so a shop can live on any host: GitHub, GitLab, Azure DevOps,
 Bitbucket, Gitea or a server of your own. Nothing in it is specific to a host.
 
-A private shop will work the same way, through your own git credentials (a
-credential helper for HTTPS, ssh keys or an agent for SSH). Mirador will store
-no token, and will refuse a host that asks for a password rather than wait on
+A private shop works the same way, through your own git credentials (a
+credential helper for HTTPS, ssh keys or an agent for SSH). Mirador stores
+no token, and refuses a host that asks for a password rather than wait on
 a prompt nobody sees.
 
-Anyone can run a shop: copy this layout into a repository of your own.
+Anyone can run a shop: `mira shop new` starts one that passes `mira shop check`.
 
 ## Installing a team
 
-`mira team install mirador-teams/<team>` is coming. Until then, download the
-team's `teams/<team>/<team>.mirador-team.json` and import it:
+With Mirador 0.1.55 or later:
 
 ```bash
-mira team import <team>.mirador-team.json        # shows what it would install
-mira team import <team>.mirador-team.json --yes  # installs it
+mira team browse                                 # this shop's teams, and your other shops'
+mira team install mirador-teams/<team>           # shows what it would install
+mira team install mirador-teams/<team> --yes     # installs it
 ```
+
+With an older Mirador, download the team's
+`teams/<team>/<team>.mirador-team.json` and run
+`mira team import <team>.mirador-team.json`, then again with `--yes`.
 
 ## Read a team before you install it
 
 A team is prompts plus permissions: its roles say what each agent is told and
-which tools it may run without asking. Read the plan `mira team import` shows,
+which tools it may run without asking. Read the plan `mira team install` shows,
 and the team's README, before `--yes`.
 
 "In the official shop" means a person reviewed the team when it was merged. It
@@ -36,8 +40,8 @@ does not mean it is safe for your project, your machine or your data.
 
 ## Add a team
 
-`mira team publish` is coming with the next Mirador. Until then, write the
-files *Format (v1)* lists by hand.
+`mira team publish`, in Mirador 0.1.55 and later, writes a team's files for
+you:
 
 1. Fork this repository, clone your fork, and add this repository as a
    remote: `git remote add upstream https://github.com/SuperHomer/mirador-teams`.
